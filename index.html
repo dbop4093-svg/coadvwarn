@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EMERGENCY FORWARD AREA ADVANCE WARNING — KM 5D & BOS</title>
+  <style>
+    :root {
+      --bg-base: #090e17;
+      --bg-surface: #0f172a;
+      --bg-card: #131c31;
+      --bg-elevated: #1e293b;
+      --bg-input: #080d18;
+      --border-subtle: #24324d;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.18);
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.18);
+      --amber: #f59e0b;
+      --amber-glow: rgba(245, 158, 11, 0.18);
+      --violet: #8b5cf6;
+      --violet-glow: rgba(139, 92, 246, 0.18);
+      --crimson: #ef4444;
+      --crimson-glow: rgba(239, 68, 68, 0.24);
+      --rose: #f43f5e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.48;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ========================================================================
+       STICKY TOP COMMAND HEADER
+       ======================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #0b1324 0%, #151c33 55%, #1c101b 100%);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+      padding: 10px 14px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(239, 68, 68, 0.28));
+      border: 1px solid rgba(245, 158, 11, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.32);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #f8fafc 0%, #fcd34d 55%, #fca5a5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+      animation: blink 1.5s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .clock-badge {
+      background: rgba(8, 13, 24, 0.9);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #67e8f9;
+    }
+
+    .readiness-pill {
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+    .readiness-pill.amber {
+      border-color: rgba(245, 158, 11, 0.7);
+      background: rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+    }
+    .readiness-pill.red {
+      border-color: rgba(239, 68, 68, 0.85);
+      background: rgba(239, 68, 68, 0.3);
+      color: #fecaca;
+      animation: pulseAlert 1.2s infinite;
+    }
+
+    .ctrl-btn {
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease;
+    }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-log { background: var(--violet-glow); border-color: rgba(139, 92, 246, 0.55); color: #c4b5fd; }
+    .ctrl-cover { background: var(--cyan-glow); border-color: rgba(6, 182, 212, 0.5); color: #67e8f9; }
+    .ctrl-pin { background: var(--amber-glow); border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
+
+    /* ========================================================================
+       6 GLOWING PILL NAVIGATION TABS
+       ======================================================================== */
+    .pill-nav-bar {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 12px;
+      position: sticky;
+      top: 63px;
+      z-index: 40;
+    }
+
+    .pill-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pill-nav-inner::-webkit-scrollbar { display: none; }
+
+    .pill-tab {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .pill-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pill-tab.active[data-accent="amber"] {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.2));
+      border-color: var(--amber);
+      color: #fcd34d;
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+    }
+    .pill-tab.active[data-accent="violet"] {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(99, 102, 241, 0.22));
+      border-color: var(--violet);
+      color: #c4b5fd;
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.32);
+    }
+    .pill-tab.active[data-accent="cyan"] {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(2, 132, 199, 0.2));
+      border-color: var(--cyan);
+      color: #67e8f9;
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+    }
+    .pill-tab.active[data-accent="crimson"] {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.32), rgba(185, 28, 28, 0.24));
+      border-color: var(--crimson);
+      color: #fca5a5;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.36);
+    }
+    .pill-tab.active[data-accent="emerald"] {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.2));
+      border-color: var(--emerald);
+      color: #6ee7b7;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+    }
+    .pill-tab.active[data-accent="rose"] {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.3), rgba(190, 18, 60, 0.22));
+      border-color: var(--rose);
+      color: #fda4af;
+      box-shadow: 0 0 15px rgba(244, 63, 94, 0.32);
+    }
+
+    @media (max-width: 860px) {
+      .pill-nav-bar { top: 102px; }
+    }
+
+    /* ========================================================================
+       MAIN CONTAINER, CARDS & GRIDS
+       ======================================================================== */
+    .app-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 14px 90px;
+    }
+
+    .module-panel { display: none; animation: panelIn 0.18s ease; }
+    .module-panel.active { display: block; }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-hero {
+      background: linear-gradient(135deg, #111b33 0%, #17233f 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-title { font-size: 1.08rem; font-weight: 800; color: #f8fafc; }
+    .hero-sub { font-size: 0.81rem; color: var(--text-secondary); margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    @media (max-width: 880px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 740px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .tac-card {
+      background: linear-gradient(180deg, #131c31 0%, #0f172a 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-heading {
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .tag-emerald { background: var(--emerald-glow); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .tag-cyan { background: var(--cyan-glow); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.45); }
+    .tag-amber { background: var(--amber-glow); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .tag-violet { background: var(--violet-glow); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.45); }
+    .tag-crimson { background: var(--crimson-glow); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.55); }
+
+    /* ========================================================================
+       FORMS, BUTTONS & CHECKBOX CHIPS
+       ======================================================================== */
+    .form-group { margin-bottom: 10px; }
+    .form-label {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      padding: 9px 11px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      border-color: var(--cyan);
+    }
+    .mono { font-family: var(--font-mono); font-weight: 700; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn-sm { padding: 6px 10px; font-size: 0.72rem; }
+    .btn-block { width: 100%; }
+
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #022c22; }
+    .btn-cyan { background: linear-gradient(135deg, #06b6d4, #0284c7); color: #042f49; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1002; }
+    .btn-violet { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #ffffff; }
+    .btn-crimson { background: linear-gradient(135deg, #ef4444, #dc2626); color: #ffffff; }
+    .btn-slate { background: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary); }
+
+    .toggle-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 520px) { .toggle-chip-grid { grid-template-columns: 1fr; } }
+
+    .t-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+    .t-chip.active-threat {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fecaca;
+    }
+    .t-chip.active-safe {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.6);
+      color: #6ee7b7;
+    }
+    .t-chip-box {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .t-chip.active-threat .t-chip-box { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .t-chip.active-safe .t-chip-box { background: var(--emerald); border-color: var(--emerald); color: #022c22; }
+
+    /* ========================================================================
+       MAP FRAME, WARNING BANNERS & INTEL MATRICES
+       ======================================================================== */
+    .map-box {
+      background: #060a12;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .map-frame {
+      width: 100%;
+      height: 195px;
+      border: 0;
+      display: block;
+      background: #070d19;
+    }
+    .map-bar {
+      padding: 7px 10px;
+      background: rgba(8, 13, 24, 0.94);
+      border-top: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: #67e8f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .warn-banner {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      border: 2px solid var(--amber);
+      background: var(--amber-glow);
+      color: #fcd34d;
+    }
+    .warn-banner.ok {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+    .warn-banner.crit {
+      border-color: var(--crimson);
+      background: rgba(239, 68, 68, 0.26);
+      color: #fecaca;
+      animation: pulseAlert 1.2s infinite;
+    }
+    @keyframes pulseAlert {
+      0%, 100% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 6px rgba(239, 68, 68, 0.2); }
+    }
+
+    .intel-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .intel-block {
+      background: var(--bg-elevated);
+      border-left: 4px solid var(--cyan);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .intel-block.rev5d { border-left-color: var(--crimson); background: linear-gradient(90deg, rgba(239, 68, 68, 0.14), rgba(30, 41, 59, 0.75)); }
+    .intel-block.fr5d { border-left-color: var(--emerald); background: linear-gradient(90deg, rgba(16, 185, 129, 0.13), rgba(30, 41, 59, 0.75)); }
+    .intel-block.bos { border-left-color: var(--violet); }
+    .intel-block.drill { border-left-color: var(--amber); }
+
+    .intel-block-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+    .intel-block-body { font-size: 0.83rem; color: var(--text-primary); }
+
+    .matrix-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 6px;
+    }
+    @media (max-width: 640px) { .matrix-2col { grid-template-columns: 1fr; } }
+
+    .m-cell {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .m-cell-head { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800; color: var(--amber); margin-bottom: 2px; }
+    .m-cell-txt { font-size: 0.79rem; color: var(--text-primary); }
+
+    /* ========================================================================
+       GLOBAL ALERT LOG DRAWER, PIN, COVER & TOAST
+       ======================================================================== */
+    .feed-box {
+      background: #060a12;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .feed-row {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--amber);
+      background: rgba(30, 41, 59, 0.55);
+    }
+    .feed-row.crit { border-left-color: var(--crimson); background: rgba(239, 68, 68, 0.16); }
+    .feed-row.ok { border-left-color: var(--emerald); background: rgba(16, 185, 129, 0.12); }
+    .feed-top { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-secondary); margin-bottom: 3px; }
+
+    .toast-pill {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1e293b;
+      border: 1px solid var(--amber);
+      color: #f8fafc;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      z-index: 150;
+      opacity: 0;
+      transition: all 0.22s ease;
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(6, 10, 18, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.active { display: flex; }
+
+    .pin-box {
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg-surface);
+      border: 1px solid var(--amber);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .dots-row { display: flex; justify-content: center; gap: 14px; margin: 16px 0; }
+    .p-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border-strong); }
+    .p-dot.on { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+    .num-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .num-key {
+      padding: 14px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .num-key:active { background: var(--amber); color: #1c1002; }
+
+    .cover-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      background: #f8fafc;
+      color: #0f172a;
+      display: none;
+      overflow-y: auto;
+      padding: 24px 16px;
+    }
+    .cover-layer.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       STICKY TOP COMMAND HEADER
+       ====================================================================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">EMERGENCY FORWARD AREA ADVANCE WARNING</div>
+          <div class="brand-sub">
+            <span class="live-dot"></span>
+            <span>KM 5D &amp; BOS Advance Warning Support Console • Deep Forward Force Protection</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="clock-badge" id="liveClock">00:00:00 | -- ---</div>
+        <button type="button" class="readiness-pill amber" id="readinessCycleBtn" title="Tap to cycle global alert posture">POSTURE: AMBER GUARD</button>
+        <button type="button" class="ctrl-btn ctrl-log" id="toggleAlertDrawerBtn">Alert Log (<span id="alertCountBadge">1</span>)</button>
+        <button type="button" class="ctrl-btn ctrl-cover" id="openCoverBtn">Cover</button>
+        <button type="button" class="ctrl-btn ctrl-pin" id="openPinBtn">PIN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       6 GLOWING PILL NAVIGATION TABS
+       ====================================================================== -->
+  <nav class="pill-nav-bar">
+    <div class="pill-nav-inner">
+      <button type="button" class="pill-tab active" data-target="tab-isolation" data-accent="amber">
+        <span>1. Isolation</span>
+      </button>
+      <button type="button" class="pill-tab" data-target="tab-signature" data-accent="violet">
+        <span>2. Signature Compromise</span>
+      </button>
+      <button type="button" class="pill-tab" data-target="tab-traps" data-accent="cyan">
+        <span>3. Counter-Mobility Traps</span>
+      </button>
+      <button type="button" class="pill-tab" data-target="tab-ambush" data-accent="crimson">
+        <span>4. Sudden Contact / Ambush</span>
+      </button>
+      <button type="button" class="pill-tab" data-target="tab-casevac" data-accent="emerald">
+        <span>5. Delayed Extraction / CASEVAC</span>
+      </button>
+      <button type="button" class="pill-tab" data-target="tab-comms" data-accent="rose">
+        <span>6. Command / Comms Breakdown</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       MAIN WORKSPACE
+       ====================================================================== -->
+  <main class="app-main">
+
+    <!-- Collapsible Global Advance Warning Log & Optional Live Engine Drawer -->
+    <div class="tac-card" id="globalAlertDrawer" style="display: none; border-color: var(--violet);">
+      <div class="card-top">
+        <div class="card-heading" style="color: #c4b5fd;">Global Advance Warning Log &amp; Optional KM 5D Engine Key</div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <input type="tel" id="coDestPhoneInput" class="field-input mono" style="width: 170px; padding: 5px 8px; font-size: 0.75rem;" placeholder="CO / HQ Phone for SMS" />
+          <input type="password" id="supportApiKeyInput" class="field-input mono" style="width: 185px; padding: 5px 8px; font-size: 0.75rem;" placeholder="Optional AI Key (gsk_/AIza)" />
+          <button type="button" class="btn btn-emerald btn-sm" id="saveSupportConfigBtn">Save</button>
+          <button type="button" class="btn btn-slate btn-sm" id="clearGlobalLogBtn">Clear Log</button>
+        </div>
+      </div>
+      <div class="feed-box" id="globalFeedBox"></div>
+    </div>
+
+    <!-- ====================================================================
+         TAB 1: 1. ISOLATION
+         ==================================================================== -->
+    <section id="tab-isolation" class="module-panel active">
+      <div class="module-hero">
+        <div>
+          <h1 class="hero-title">1. Isolation &amp; Encirclement Advance Warning</h1>
+          <p class="hero-sub">Detect cut-off indicators early, lock Primary/Alternate Egress &amp; Emergency Rally Points (ERP), and maintain check-in heartbeat before enemy encirclement closes.</p>
+        </div>
+        <span class="tag tag-amber" id="isoRiskBadge">MONITORING EGRESS</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Inputs -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #fcd34d;">A. Position, Egress Corridors &amp; Check-In Timer</div>
+            <button type="button" class="btn btn-cyan btn-sm" id="isoGpsBtn">Use My GPS</button>
+          </div>
+
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="isoGridInput">Current Detachment Grid / GPS</label>
+              <input type="text" id="isoGridInput" class="field-input mono" value="27.3412, 88.6110" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="isoDistInput">Distance to Friendly Support (km)</label>
+              <input type="number" id="isoDistInput" class="field-input mono" value="14" min="0" step="0.5" />
+            </div>
+          </div>
+
+          <div class="map-box">
+            <iframe id="isoMapFrame" class="map-frame" title="Isolation Sector Map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=88.5910%2C27.3262%2C88.6310%2C27.3562&amp;layer=cyclemap&amp;marker=27.3412%2C88.6110"></iframe>
+            <div class="map-bar">
+              <span id="isoMapLabel">SECTOR: 27.3412°N, 88.6110°E</span>
+              <div style="display:flex; gap:5px;">
+                <button type="button" class="btn btn-slate btn-sm" data-map-src="isoGridInput" data-map-frame="isoMapFrame" data-map-lbl="isoMapLabel" style="padding:3px 7px; font-size:0.67rem;">Center</button>
+                <button type="button" class="btn btn-amber btn-sm" data-gmaps-src="isoGridInput" data-gmaps-mode="terrain" style="padding:3px 7px; font-size:0.67rem;">Terrain</button>
+                <button type="button" class="btn btn-cyan btn-sm" data-gmaps-src="isoGridInput" data-gmaps-mode="sat" style="padding:3px 7px; font-size:0.67rem;">Satellite</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="isoPriEgress">Primary Egress Axis</label>
+              <input type="text" id="isoPriEgress" class="field-input" value="SW Forested Spur → Valley RV" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="isoAltEgress">Alternate Egress Axis</label>
+              <input type="text" id="isoAltEgress" class="field-input" value="NW Dead-Ground Nallah" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="isoErpGrid">Emergency Rally Point (ERP)</label>
+              <input type="text" id="isoErpGrid" class="field-input mono" value="ERP-3 (27.3290, 88.5940)" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Early Encirclement / Isolation Indicators (Tap Active Signs)</label>
+            <div class="toggle-chip-grid" id="isoChips">
+              <div class="t-chip" data-kind="threat" data-val="Rear trail/bridge blocked"><span class="t-chip-box">!</span>Rear trail/bridge blocked</div>
+              <div class="t-chip" data-kind="threat" data-val="Flanking high ground occupied"><span class="t-chip-box">!</span>Flanking high ground occupied</div>
+              <div class="t-chip" data-kind="threat" data-val="Local civilians abruptly vacated"><span class="t-chip-box">!</span>Civilians abruptly vacated</div>
+              <div class="t-chip" data-kind="threat" data-val="QRT / Relief corridor contested"><span class="t-chip-box">!</span>QRT relief corridor contested</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap: 8px; align-items: end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="isoTimerMins">Check-In Watchdog (Minutes)</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" id="isoTimerMins" class="field-input mono" value="30" min="1" max="240" />
+                <button type="button" class="btn btn-amber btn-sm" id="isoStartTimerBtn" style="flex-shrink:0;">Start Timer</button>
+              </div>
+            </div>
+            <div class="tele-box" style="background:var(--bg-input); border:1px solid var(--border-strong); border-radius:10px; padding:8px 10px;">
+              <div style="font-size:0.65rem; font-family:var(--font-mono); color:var(--text-secondary);">NEXT MANDATORY CHECK-IN</div>
+              <div style="font-size:0.95rem; font-family:var(--font-mono); font-weight:900; color:#fcd34d;" id="isoCountdownDisplay">30:00 STANDBY</div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:10px;">
+            <label class="form-label" for="isoNotes">Additional Terrain / Isolation Notes (Optional)</label>
+            <textarea id="isoNotes" class="field-textarea" rows="2" placeholder="Describe enemy movement on flanks, weather visibility, or time to friendly link-up...">Enemy patrols spotted moving along eastern ridge parallel to our axis; mist closing in after 1600 hrs.</textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px;">
+            <button type="button" class="btn btn-amber" id="runIsoBtn">EVALUATE ISOLATION &amp; 5D / BOS</button>
+            <button type="button" class="btn btn-cyan" id="smsIsoBtn">DISPATCH ISOLATION ALERT</button>
+          </div>
+        </div>
+
+        <!-- Right Output -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #6ee7b7;">B. Advance Warning: 5D, Reverse 5D &amp; BOS Estimate</div>
+          </div>
+          <div class="warn-banner" id="isoBanner">ADVANCE WARNING: Run Isolation Evaluation to verify egress redundancy and anti-encirclement posture.</div>
+          <div class="intel-stack" id="isoOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: 2. SIGNATURE COMPROMISE
+         ==================================================================== -->
+    <section id="tab-signature" class="module-panel">
+      <div class="module-hero">
+        <div>
+          <h1 class="hero-title">2. Signature Compromise &amp; Counter-Detection Shield</h1>
+          <p class="hero-sub">Eliminate RF, thermal, acoustic, light, and track signatures before enemy UAS, thermal optics, or direction-finding teams fix your hide.</p>
+        </div>
+        <span class="tag tag-violet" id="sigRiskBadge">EMCON WATCH</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Inputs -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #c4b5fd;">A. Active Signatures, Enemy Sensors &amp; OPSEC Hygiene</div>
+          </div>
+
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="sigGridInput">Hide / Patrol Grid</label>
+              <input type="text" id="sigGridInput" class="field-input mono" value="27.3450, 88.6095 • Ridge Tree-Line" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sigSensorSelect">Primary Enemy Sensor Threat</label>
+              <select id="sigSensorSelect" class="field-select">
+                <option value="Quadcopter / Thermal UAS Overhead">Quadcopter / Thermal UAS Overhead</option>
+                <option value="RF Direction-Finding / Cellular Intercept">RF Direction-Finding / Cellular Intercept</option>
+                <option value="Ground Spotters & Night-Vision Optics">Ground Spotters &amp; Night-Vision Optics</option>
+                <option value="Tracker Dogs & Local Informant Network">Tracker Dogs &amp; Local Informant Network</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Detected Signature Leaks / Compromises (Tap Active Risks)</label>
+            <div class="toggle-chip-grid" id="sigLeakChips">
+              <div class="t-chip" data-kind="threat" data-val="Recent RF / cellular transmission"><span class="t-chip-box">!</span>Recent RF / cellular burst</div>
+              <div class="t-chip" data-kind="threat" data-val="Thermal / cooking / body heat exposed"><span class="t-chip-box">!</span>Thermal / heat signature exposed</div>
+              <div class="t-chip" data-kind="threat" data-val="Boot tracks / broken foliage / trash"><span class="t-chip-box">!</span>Boot tracks / disturbed foliage</div>
+              <div class="t-chip" data-kind="threat" data-val="White light / screen glare / metallic noise"><span class="t-chip-box">!</span>Screen glare / acoustic noise</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Mandatory Signature Hygiene Checklist (Tap to Verify)</label>
+            <div class="toggle-chip-grid" id="sigHygieneChips">
+              <div class="t-chip active-safe" data-kind="safe" data-val="RF burst-only / Airplane mode"><span class="t-chip-box">✓</span>RF burst-only / Airplane mode</div>
+              <div class="t-chip active-safe" data-kind="safe" data-val="Overhead thermal/canopy cover"><span class="t-chip-box">✓</span>Overhead thermal/canopy cover</div>
+              <div class="t-chip" data-kind="safe" data-val="Tracks brushed & zero litter"><span class="t-chip-box">✓</span>Tracks brushed &amp; zero litter</div>
+              <div class="t-chip active-safe" data-kind="safe" data-val="Screen dimmed & Cover ready"><span class="t-chip-box">✓</span>Screen dimmed &amp; Cover ready</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sigNotes">Field Compromise / Sensor Observation (Optional)</label>
+            <textarea id="sigNotes" class="field-textarea" rows="3" placeholder="Note drone hover duration, suspicious herdsmen/spotters, radio static, or hide duration...">Small commercial drone hovered 300m south for 2 minutes; team has occupied current hide for 14 hours.</textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px;">
+            <button type="button" class="btn btn-violet" id="runSigBtn">EVALUATE SIGNATURE &amp; 5D / BOS</button>
+            <button type="button" class="btn btn-cyan" id="smsSigBtn">SEND EMCON / HIDE-SHIFT ALERT</button>
+          </div>
+        </div>
+
+        <!-- Right Output -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #6ee7b7;">B. Advance Warning: Counter-Detection 5D &amp; BOS</div>
+          </div>
+          <div class="warn-banner" id="sigBanner">EMCON STATUS: Evaluate active leaks and sensor threats to determine if immediate hide-shift is required.</div>
+          <div class="intel-stack" id="sigOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: 3. COUNTER-MOBILITY TRAPS
+         ==================================================================== -->
+    <section id="tab-traps" class="module-panel">
+      <div class="module-hero">
+        <div>
+          <h1 class="hero-title">3. Counter-Mobility Traps, IEDs &amp; Canalization Warning</h1>
+          <p class="hero-sub">Identify mined culverts, booby-trapped saddles, and enemy obstacle belts designed to halt movement inside a pre-sighted kill zone.</p>
+        </div>
+        <span class="tag tag-cyan" id="trapRiskBadge">ROUTE SCAN</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Inputs -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #67e8f9;">A. Choke Point Grid &amp; Physical Trap Indicators</div>
+          </div>
+
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="trapGridInput">Choke / Obstacle Grid</label>
+              <input type="text" id="trapGridInput" class="field-input mono" value="27.3389, 88.6065" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="trapChokeType">Terrain Choke / Funnel Type</label>
+              <select id="trapChokeType" class="field-select">
+                <option value="Culvert / Narrow Bridge Crossing">Culvert / Narrow Bridge Crossing</option>
+                <option value="Mountain Saddle / Ridge Defile">Mountain Saddle / Ridge Defile</option>
+                <option value="Sunken Forest Track / Nallah Bend">Sunken Forest Track / Nallah Bend</option>
+                <option value="Compound Gate / Abandoned Structure">Compound Gate / Abandoned Structure</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <iframe id="trapMapFrame" class="map-frame" title="Counter-Mobility Choke Map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=88.5865%2C27.3239%2C88.6265%2C27.3539&amp;layer=cyclemap&amp;marker=27.3389%2C88.6065"></iframe>
+            <div class="map-bar">
+              <span id="trapMapLabel">CHOKE: 27.3389°N, 88.6065°E</span>
+              <div style="display:flex; gap:5px;">
+                <button type="button" class="btn btn-slate btn-sm" data-map-src="trapGridInput" data-map-frame="trapMapFrame" data-map-lbl="trapMapLabel" style="padding:3px 7px; font-size:0.67rem;">Center</button>
+                <button type="button" class="btn btn-amber btn-sm" data-gmaps-src="trapGridInput" data-gmaps-mode="terrain" style="padding:3px 7px; font-size:0.67rem;">Terrain</button>
+                <button type="button" class="btn btn-cyan btn-sm" data-gmaps-src="trapGridInput" data-gmaps-mode="sat" style="padding:3px 7px; font-size:0.67rem;">Satellite</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Observed Trap / IED Indicators (Tap All Sighted)</label>
+            <div class="toggle-chip-grid" id="trapChips">
+              <div class="t-chip active-threat" data-kind="threat" data-val="Fresh disturbed soil / patching"><span class="t-chip-box">!</span>Fresh disturbed soil / patching</div>
+              <div class="t-chip" data-kind="threat" data-val="Stacked stones / cloth aiming marker"><span class="t-chip-box">!</span>Stacked stones / aiming marker</div>
+              <div class="t-chip" data-kind="threat" data-val="Thin wire / battery pack / antenna"><span class="t-chip-box">!</span>Thin wire / battery / antenna</div>
+              <div class="t-chip" data-kind="threat" data-val="Felled tree / boulder blocking bypass"><span class="t-chip-box">!</span>Felled tree / boulder block</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="trapNotes">Scout / S&amp;R Ground Observation (Optional)</label>
+            <textarea id="trapNotes" class="field-textarea" rows="2" placeholder="Describe bypass feasibility, high ground overlooking choke, or suspect objects...">Fresh digging at culvert mouth; steep rocky bank on left, forested shoulder on right offers possible bypass.</textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px;">
+            <button type="button" class="btn btn-cyan" id="runTrapBtn">EVALUATE TRAP &amp; 5D / BOS</button>
+            <button type="button" class="btn btn-amber" id="smsTrapBtn">BROADCAST IED / BYPASS WARNING</button>
+          </div>
+        </div>
+
+        <!-- Right Output -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #6ee7b7;">B. Advance Warning: Counter-Mobility 5D &amp; BOS</div>
+          </div>
+          <div class="warn-banner" id="trapBanner">TRAP WARNING: Treat every canalized choke point as mined and covered by fire until bypassed or cleared.</div>
+          <div class="intel-stack" id="trapOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 4: 4. SUDDEN CONTACT / AMBUSH
+         ==================================================================== -->
+    <section id="tab-ambush" class="module-panel">
+      <div class="module-hero" style="border-color: rgba(239, 68, 68, 0.55);">
+        <div>
+          <h1 class="hero-title" style="color: #fca5a5;">4. Sudden Contact / Ambush Counter-Strike &amp; Break-Contact</h1>
+          <p class="hero-sub">Instant Immediate Action Drill (IAD), Kill-Zone Escape, Suppression-to-Flank 5D execution, and 1-tap Contact Flash Report.</p>
+        </div>
+        <span class="tag tag-crimson" id="ambushRiskBadge">COMBAT IAD</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Inputs -->
+        <div class="tac-card" style="border-color: rgba(239, 68, 68, 0.45);">
+          <div class="card-top">
+            <div class="card-heading" style="color: #fca5a5;">A. Contact Parameters &amp; Kill-Zone Assessment</div>
+          </div>
+
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="ambushGridInput">Contact Grid &amp; Threat Bearing</label>
+              <input type="text" id="ambushGridInput" class="field-input mono" value="27.3401, 88.6080 • BRG 075° (HIGH GROUND)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ambushTypeSelect">Contact / Ambush Classification</label>
+              <select id="ambushTypeSelect" class="field-select">
+                <option value="Near Ambush (<50m — Inside Kill Zone)">Near Ambush (&lt;50m — Inside Kill Zone)</option>
+                <option value="Far Ambush (>50m — Standoff Crossfire)">Far Ambush (&gt;50m — Standoff Crossfire)</option>
+                <option value="Sniper / Precision Harassing Fire">Sniper / Precision Harassing Fire</option>
+                <option value="Indirect Mortar / RPG Volley">Indirect Mortar / RPG Volley</option>
+                <option value="Flank / Rear Cut-Off Probe">Flank / Rear Cut-Off Probe</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Enemy Fires &amp; Tactical Advantage (Tap Active Threats)</label>
+            <div class="toggle-chip-grid" id="ambushChips">
+              <div class="t-chip active-threat" data-kind="threat" data-val="Interlocking LMG / HMG crossfire"><span class="t-chip-box">!</span>Interlocking LMG / HMG fire</div>
+              <div class="t-chip" data-kind="threat" data-val="RPG / anti-armor volley"><span class="t-chip-box">!</span>RPG / anti-armor volley</div>
+              <div class="t-chip" data-kind="threat" data-val="Enemy holds superior elevation"><span class="t-chip-box">!</span>Enemy holds superior elevation</div>
+              <div class="t-chip" data-kind="threat" data-val="Cut-off group blocking rear trail"><span class="t-chip-box">!</span>Cut-off group blocking rear</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ambushNotes">Immediate Ground &amp; Friendly Posture Notes (Optional)</label>
+            <textarea id="ambushNotes" class="field-textarea" rows="2" placeholder="Describe immediate cover, smoke availability, flank element status, or QRT ETA...">Lead scout squad pinned behind boulders; rear section has covered fold 40m back on left flank.</textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px;">
+            <button type="button" class="btn btn-crimson" id="runAmbushBtn">GENERATE IAD &amp; 5D / BOS</button>
+            <button type="button" class="btn btn-amber" id="smsAmbushBtn">FLASH CONTACT REPORT SMS</button>
+          </div>
+        </div>
+
+        <!-- Right Output -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #6ee7b7;">B. Immediate Action Drill, 5D &amp; BOS Counter-Ambush</div>
+          </div>
+          <div class="warn-banner crit" id="ambushBanner">CONTACT IAD: RETURN IMMEDIATE SUPPRESSIVE FIRE • DEPLOY SMOKE • ASSAULT THROUGH (NEAR) OR BOUND TO COVER (FAR)!</div>
+          <div class="intel-stack" id="ambushOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 5: 5. DELAYED EXTRACTION / CASEVAC
+         ==================================================================== -->
+    <section id="tab-casevac" class="module-panel">
+      <div class="module-hero">
+        <div>
+          <h1 class="hero-title">5. Delayed Extraction, CASEVAC &amp; Hideout Endurance</h1>
+          <p class="hero-sub">Calculate survival &amp; sustainment runway during extraction delays, secure Cold/Hot HLZs, and generate a 9-Line CASEVAC packet.</p>
+        </div>
+        <span class="tag tag-emerald" id="casRiskBadge">ENDURANCE &amp; HLZ</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Inputs -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #6ee7b7;">A. Triage, Sustainment Runway &amp; HLZ Security</div>
+          </div>
+
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="casGridInput">Hideout / HLZ Grid</label>
+              <input type="text" id="casGridInput" class="field-input mono" value="27.3355, 88.5990" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="casDelayHours">Expected Extraction Delay (Hours)</label>
+              <input type="number" id="casDelayHours" class="field-input mono" value="8" min="1" max="96" />
+            </div>
+          </div>
+
+          <div class="map-box">
+            <iframe id="casMapFrame" class="map-frame" title="HLZ & Hideout Map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=88.5790%2C27.3205%2C88.6190%2C27.3505&amp;layer=cyclemap&amp;marker=27.3355%2C88.5990"></iframe>
+            <div class="map-bar">
+              <span id="casMapLabel">HLZ/HIDE: 27.3355°N, 88.5990°E</span>
+              <div style="display:flex; gap:5px;">
+                <button type="button" class="btn btn-slate btn-sm" data-map-src="casGridInput" data-map-frame="casMapFrame" data-map-lbl="casMapLabel" style="padding:3px 7px; font-size:0.67rem;">Center</button>
+                <button type="button" class="btn btn-amber btn-sm" data-gmaps-src="casGridInput" data-gmaps-mode="terrain" style="padding:3px 7px; font-size:0.67rem;">Terrain</button>
+                <button type="button" class="btn btn-cyan btn-sm" data-gmaps-src="casGridInput" data-gmaps-mode="sat" style="padding:3px 7px; font-size:0.67rem;">Satellite</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="casT1Count">T1 Urgent Surgical</label>
+              <input type="number" id="casT1Count" class="field-input mono" value="1" min="0" max="20" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="casT2Count">T2 Priority Casualties</label>
+              <input type="number" id="casT2Count" class="field-input mono" value="1" min="0" max="20" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="casWaterHrs">Water Supply (Hours)</label>
+              <input type="number" id="casWaterHrs" class="field-input mono" value="10" min="0" max="120" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="casAmmoPct">Combat Ammo Remaining (%)</label>
+              <input type="number" id="casAmmoPct" class="field-input mono" value="55" min="0" max="100" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="casHlzThreat">HLZ / Link-Up Threat Posture</label>
+              <select id="casHlzThreat" class="field-select">
+                <option value="HOT — Enemy Troops/ADA Within 1km">HOT — Enemy Troops/ADA Within 1km</option>
+                <option value="CONTESTED — Sporadic Patrols Nearby">CONTESTED — Sporadic Patrols Nearby</option>
+                <option value="COLD — Cleared & Secured by S&R">COLD — Cleared &amp; Secured by S&amp;R</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="casNotes">Medical, Weather &amp; Link-Up Notes (Optional)</label>
+            <textarea id="casNotes" class="field-textarea" rows="2" placeholder="Note tourniquet/IV status, ceiling/visibility for helo, or alternate ground RV...">1x T1 lower-limb trauma stabilized with tourniquet; low cloud ceiling delaying helo lift until first light.</textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px;">
+            <button type="button" class="btn btn-emerald" id="runCasBtn">RUN ENDURANCE &amp; 5D / BOS</button>
+            <button type="button" class="btn btn-crimson" id="smsCasBtn">SEND 9-LINE CASEVAC SMS</button>
+          </div>
+        </div>
+
+        <!-- Right Output -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #6ee7b7;">B. Sustainment Runway, 5D &amp; BOS Protection Plan</div>
+          </div>
+          <div class="warn-banner" id="casBanner">CASEVAC STATUS: Calculate sustainment gap and HLZ security posture before link-up.</div>
+          <div class="intel-stack" id="casOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 6: 6. COMMAND / COMMS BREAKDOWN
+         ==================================================================== -->
+    <section id="tab-comms" class="module-panel">
+      <div class="module-hero">
+        <div>
+          <h1 class="hero-title">6. Command / Comms Breakdown &amp; Decentralized Execution</h1>
+          <p class="hero-sub">Counter enemy jamming, spoofing, and node loss through PACER fallback, Mission-Type Orders, and strict challenge/password authentication.</p>
+        </div>
+        <span class="tag tag-crimson" id="commsRiskBadge">PACER &amp; C2</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Inputs -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #fda4af;">A. Comms Degradation Mode, C2 Tier &amp; PACER Matrix</div>
+          </div>
+
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="commsModeSelect">Comms Breakdown / EW Mode</label>
+              <select id="commsModeSelect" class="field-select">
+                <option value="Total RF / Cellular Blackout & Jamming">Total RF / Cellular Blackout &amp; Jamming</option>
+                <option value="Suspected Enemy Spoofing / Fake Orders">Suspected Enemy Spoofing / Fake Orders</option>
+                <option value="Intermittent Burst-Only Window">Intermittent Burst-Only Window</option>
+                <option value="Lead Tactical C2 Node Compromised / Lost">Lead Tactical C2 Node Compromised / Lost</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="commsC2Tier">Surviving / Active C2 Tier</label>
+              <select id="commsC2Tier" class="field-select">
+                <option value="Deep Forward Tactical C2 Node (Lead Scouts)">Deep Forward Tactical C2 Node (Lead Scouts)</option>
+                <option value="Forward Tactical C2 Node (Main Maneuver)">Forward Tactical C2 Node (Main Maneuver)</option>
+                <option value="Base Tactical C2 Node (QRT & ISR HQ)">Base Tactical C2 Node (QRT &amp; ISR HQ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="pacerP">P — Primary Channel</label>
+              <input type="text" id="pacerP" class="field-input mono" value="Encrypted Tactical VHF / Hop Net" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pacerA">A — Alternate Channel</label>
+              <input type="text" id="pacerA" class="field-input mono" value="Scheduled SMS Burst (Top of Hour)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pacerC">C — Contingency Channel</label>
+              <input type="text" id="pacerC" class="field-input mono" value="HF Relay / Forward S&R Runner" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pacerE">E — Emergency / Link-Up</label>
+              <input type="text" id="pacerE" class="field-input mono" value="ERP-3 No-Comms Link-Up at 0400 HRS" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="commsAuthSign">Challenge / Password &amp; Duress Code</label>
+              <input type="text" id="commsAuthSign" class="field-input mono" value="SIGN: IRON / REPLY: ANVIL (DURESS: BROKEN ARROW)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="commsSilenceMins">Minutes Since Last Verified Contact</label>
+              <input type="number" id="commsSilenceMins" class="field-input mono" value="45" min="0" max="720" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="commsNotes">Commander's Intent &amp; Fallback Notes (Optional)</label>
+            <textarea id="commsNotes" class="field-textarea" rows="2" placeholder="Specify mission-type commander's intent if comms remain out...">If no comms by H+2, execute Commander's Intent: hold concealed overwatch on objective, do not enter unverified choke, and consolidate at ERP-3.</textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px;">
+            <button type="button" class="btn btn-crimson" id="runCommsBtn">GENERATE C2 CONTINUITY &amp; 5D / BOS</button>
+            <button type="button" class="btn btn-cyan" id="copyCommsBtn">COPY PACER &amp; C2 PACKET</button>
+          </div>
+        </div>
+
+        <!-- Right Output -->
+        <div class="tac-card">
+          <div class="card-top">
+            <div class="card-heading" style="color: #6ee7b7;">B. Decentralized Execution, Anti-Spoofing 5D &amp; BOS</div>
+          </div>
+          <div class="warn-banner" id="commsBanner">C2 CONTINUITY: Authenticate every order with Challenge/Password; execute Commander's Intent if jammed.</div>
+          <div class="intel-stack" id="commsOutput"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       PIN LOCK MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true">
+    <div class="pin-box">
+      <h2 style="font-size: 1.02rem; font-weight: 800; color: #f8fafc;">ADVANCE WARNING CONSOLE LOCK</h2>
+      <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px;" id="pinHelperText">Enter 4-Digit PIN (Default: 1234)</p>
+      <div class="dots-row" id="pinDotsRow">
+        <span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span>
+      </div>
+      <div class="num-grid" id="pinKeypadGrid">
+        <button type="button" class="num-key" data-digit="1">1</button>
+        <button type="button" class="num-key" data-digit="2">2</button>
+        <button type="button" class="num-key" data-digit="3">3</button>
+        <button type="button" class="num-key" data-digit="4">4</button>
+        <button type="button" class="num-key" data-digit="5">5</button>
+        <button type="button" class="num-key" data-digit="6">6</button>
+        <button type="button" class="num-key" data-digit="7">7</button>
+        <button type="button" class="num-key" data-digit="8">8</button>
+        <button type="button" class="num-key" data-digit="9">9</button>
+        <button type="button" class="num-key" data-digit="clr" style="font-size: 0.8rem; color: #fca5a5;">CLR</button>
+        <button type="button" class="num-key" data-digit="0">0</button>
+        <button type="button" class="num-key" data-digit="new" style="font-size: 0.72rem; color: #fcd34d;">NEW PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       DECOY WEATHER / TOPOGRAPHY COVER LAYER
+       ====================================================================== -->
+  <div class="cover-layer" id="coverLayer">
+    <div style="max-width: 620px; margin: 0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #cbd5e1; padding-bottom:12px; margin-bottom:16px;">
+        <div>
+          <div style="font-size: 1.1rem; font-weight: 800; color: #0f172a;">Regional Elevation &amp; Weather Log</div>
+          <div style="font-size: 0.78rem; color: #64748b;">Offline Barometric &amp; Contour Reference</div>
+        </div>
+        <button type="button" id="closeCoverBtn" style="background:#e2e8f0; border:1px solid #94a3b8; color:#334155; padding:6px 12px; border-radius:8px; font-size:0.76rem; font-weight:800; cursor:pointer;">Grid Ref: 44-N</button>
+      </div>
+      <div style="background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:16px; margin-bottom:12px;">
+        <div style="font-weight:700; margin-bottom:6px;">Atmospheric &amp; Ridge Outlook</div>
+        <p style="font-size:0.88rem; color:#475569;">Broken ridge terrain with valley mist clearing by 0830 hrs. Wind 05–09 kt variable; barometric pressure 1016 hPa steady.</p>
+      </div>
+      <div style="background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:16px;">
+        <div style="font-weight:700; margin-bottom:6px;">Survey Datum</div>
+        <p style="font-size:0.88rem; color:#475569; font-family:monospace;">DATUM: WGS-84 | CONTOUR: 20M | DECLINATION: 0° 42' E</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-pill" id="toastPill" role="status"></div>
+
+  <!-- ======================================================================
+       EMBEDDED INTERACTIVE SCRIPT
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const Storage = {
+        get(key, fallback) {
+          try {
+            const raw = localStorage.getItem(key);
+            return raw !== null ? JSON.parse(raw) : fallback;
+          } catch (e) { return fallback; }
+        },
+        set(key, val) {
+          try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+      };
+
+      const toastEl = document.getElementById('toastPill');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function nowStamp() {
+        const d = new Date();
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+      }
+
+      function copyTextSafe(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Live Clock
+      function updateClock() {
+        const d = new Date();
+        const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        const t = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+        const dt = `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]}`;
+        document.getElementById('liveClock').textContent = `${t} | ${dt}`;
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      // Readiness Posture Cycle
+      const postures = [
+        { label: 'POSTURE: AMBER GUARD', cls: 'readiness-pill amber' },
+        { label: 'POSTURE: RED FLASH', cls: 'readiness-pill red' },
+        { label: 'POSTURE: GREEN STEALTH', cls: 'readiness-pill' }
+      ];
+      let postureIdx = 0;
+      const readinessBtn = document.getElementById('readinessCycleBtn');
+      readinessBtn.addEventListener('click', () => {
+        postureIdx = (postureIdx + 1) % postures.length;
+        readinessBtn.textContent = postures[postureIdx].label;
+        readinessBtn.className = postures[postureIdx].cls;
+        showToast(`Global posture set to ${postures[postureIdx].label}`);
+      });
+
+      // Global Alert Log & Saved Config
+      let alertLogs = Storage.get('efaw_alerts_v1', [
+        { type: 'ok', title: 'SYSTEM ARMED • ADVANCE WARNING NET', body: 'All 6 forward hazard modules active. Run any module to generate 5D, Reverse 5D & BOS warnings.', time: nowStamp() }
+      ]);
+
+      document.getElementById('coDestPhoneInput').value = Storage.get('efaw_co_phone', '');
+      document.getElementById('supportApiKeyInput').value = Storage.get('efaw_api_key', '');
+
+      function renderGlobalFeed() {
+        const box = document.getElementById('globalFeedBox');
+        document.getElementById('alertCountBadge').textContent = alertLogs.length;
+        box.innerHTML = '';
+        alertLogs.slice().reverse().forEach(item => {
+          const row = document.createElement('div');
+          row.className = `feed-row ${item.type}`;
+          row.innerHTML = `<div class="feed-top"><span>${item.title}</span><span>${item.time}</span></div><div>${item.body}</div>`;
+          box.appendChild(row);
+        });
+      }
+      renderGlobalFeed();
+
+      function logWarning(type, title, body) {
+        alertLogs.push({ type, title, body, time: nowStamp() });
+        if (alertLogs.length > 50) alertLogs.shift();
+        Storage.set('efaw_alerts_v1', alertLogs);
+        renderGlobalFeed();
+      }
+
+      document.getElementById('toggleAlertDrawerBtn').addEventListener('click', () => {
+        const d = document.getElementById('globalAlertDrawer');
+        d.style.display = d.style.display === 'none' ? 'block' : 'none';
+      });
+
+      document.getElementById('saveSupportConfigBtn').addEventListener('click', () => {
+        Storage.set('efaw_co_phone', document.getElementById('coDestPhoneInput').value.trim());
+        Storage.set('efaw_api_key', document.getElementById('supportApiKeyInput').value.trim());
+        showToast('CO phone & optional engine key saved');
+      });
+
+      document.getElementById('clearGlobalLogBtn').addEventListener('click', () => {
+        alertLogs = [];
+        Storage.set('efaw_alerts_v1', alertLogs);
+        renderGlobalFeed();
+        showToast('Global alert log cleared');
+      });
+
+      function sendWarningSms(packetText) {
+        const phone = Storage.get('efaw_co_phone', '').trim();
+        copyTextSafe(packetText);
+        window.location.href = `sms:${phone}?body=${encodeURIComponent(packetText)}`;
+      }
+
+      // Pill Tab Switching
+      document.querySelectorAll('.pill-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.target;
+          document.querySelectorAll('.pill-tab').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.module-panel').forEach(p => p.classList.toggle('active', p.id === target));
+        });
+      });
+
+      // Toggle Chips (Threat & Safe)
+      document.querySelectorAll('.t-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const activeClass = chip.dataset.kind === 'safe' ? 'active-safe' : 'active-threat';
+          chip.classList.toggle(activeClass);
+        });
+      });
+
+      function getSelectedChips(containerId) {
+        return Array.from(document.querySelectorAll(`#${containerId} .t-chip.active-threat, #${containerId} .t-chip.active-safe`))
+          .map(el => el.dataset.val);
+      }
+
+      // Coordinate Parser & Map Sync Helper
+      function parseCoords(rawStr) {
+        const m = (rawStr || '').match(/(-?\d{1,2}\.\d+)\s*[,/\s]\s*(-?\d{1,3}\.\d+)/);
+        if (m) {
+          return { lat: parseFloat(m[1]), lon: parseFloat(m[2]), exact: true, raw: rawStr.trim() };
+        }
+        return { lat: 27.3389, lon: 88.6065, exact: false, raw: (rawStr || '27.3389, 88.6065').trim() };
+      }
+
+      function updateMapWidget(inputId, frameId, labelId) {
+        const c = parseCoords(document.getElementById(inputId).value);
+        document.getElementById(labelId).textContent = c.exact
+          ? `GRID LOCK: ${c.lat.toFixed(5)}°N, ${c.lon.toFixed(5)}°E`
+          : `SECTOR REF: ${c.raw}`;
+        const d = 0.018;
+        document.getElementById(frameId).src =
+          `https://www.openstreetmap.org/export/embed.html?bbox=${(c.lon - d).toFixed(5)}%2C${(c.lat - d).toFixed(5)}%2C${(c.lon + d).toFixed(5)}%2C${(c.lat + d).toFixed(5)}&layer=cyclemap&marker=${c.lat}%2C${c.lon}`;
+      }
+
+      document.querySelectorAll('[data-map-src]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateMapWidget(btn.dataset.mapSrc, btn.dataset.mapFrame, btn.dataset.mapLbl);
+          showToast('Topographic map centered');
+        });
+      });
+
+      document.querySelectorAll('[data-gmaps-src]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = parseCoords(document.getElementById(btn.dataset.gmapsSrc).value);
+          const modeParam = btn.dataset.gmapsMode === 'sat' ? '16z/data=!3m1!1e3' : '15z/data=!5m1!1e4';
+          const url = c.exact
+            ? `https://www.google.com/maps/@${c.lat},${c.lon},${modeParam}`
+            : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.raw)}`;
+          window.open(url, '_blank', 'noopener');
+        });
+      });
+
+      // Helper to Render Standardized 5D + Reverse 5D + BOS Cards
+      function render5dBosCards(containerId, cfg) {
+        document.getElementById(containerId).innerHTML = `
+          <div class="intel-block drill">
+            <div class="intel-block-title" style="color: #fcd34d;">1. Immediate Advance Warning &amp; Action Prescription</div>
+            <div class="intel-block-body">${cfg.actionPlan}</div>
+          </div>
+
+          <div class="intel-block rev5d">
+            <div class="intel-block-title" style="color: #fca5a5;">2. Reverse 5D — How Enemy Exploits This Hazard Against Us</div>
+            <div class="matrix-2col">
+              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">ENEMY DETECT</div><div class="m-cell-txt">${cfg.rev5d.detect}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">ENEMY DETER</div><div class="m-cell-txt">${cfg.rev5d.deter}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">ENEMY DENY</div><div class="m-cell-txt">${cfg.rev5d.deny}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">ENEMY DELIVER</div><div class="m-cell-txt">${cfg.rev5d.deliver}</div></div>
+              <div class="m-cell" style="grid-column: 1 / -1;"><div class="m-cell-head" style="color:#fca5a5;">ENEMY DESTROY</div><div class="m-cell-txt">${cfg.rev5d.destroy}</div></div>
+            </div>
+          </div>
+
+          <div class="intel-block fr5d">
+            <div class="intel-block-title" style="color: #6ee7b7;">3. Friendly KM 5D Counter-Measure Matrix</div>
+            <div class="matrix-2col">
+              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">FRIENDLY DETECT</div><div class="m-cell-txt">${cfg.fr5d.detect}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">FRIENDLY DETER</div><div class="m-cell-txt">${cfg.fr5d.deter}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">FRIENDLY DENY</div><div class="m-cell-txt">${cfg.fr5d.deny}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">FRIENDLY DELIVER</div><div class="m-cell-txt">${cfg.fr5d.deliver}</div></div>
+              <div class="m-cell" style="grid-column: 1 / -1;"><div class="m-cell-head" style="color:#6ee7b7;">FRIENDLY DESTROY</div><div class="m-cell-txt">${cfg.fr5d.destroy}</div></div>
+            </div>
+          </div>
+
+          <div class="intel-block bos">
+            <div class="intel-block-title" style="color: #c4b5fd;">4. Enemy vs. Friendly BOS (Battlefield Operating Systems)</div>
+            <div class="matrix-2col">
+              ${cfg.bos.map(b => `<div class="m-cell"><div class="m-cell-head" style="color:#67e8f9;">${b.head}</div><div class="m-cell-txt">${b.txt}</div></div>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // ====================================================================
+      // TAB 1 LOGIC: 1. ISOLATION
+      // ====================================================================
+      let isoWatchdogTimer = null;
+      let isoSecondsLeft = 0;
+
+      document.getElementById('isoGpsBtn').addEventListener('click', () => {
+        if (!navigator.geolocation) { showToast('GPS unavailable'); return; }
+        navigator.geolocation.getCurrentPosition(pos => {
+          document.getElementById('isoGridInput').value = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
+          updateMapWidget('isoGridInput', 'isoMapFrame', 'isoMapLabel');
+          showToast('GPS locked on Isolation map');
+        }, () => showToast('Enable location permissions or enter Grid manually'));
+      });
+
+      document.getElementById('isoStartTimerBtn').addEventListener('click', () => {
+        clearInterval(isoWatchdogTimer);
+        const mins = Math.max(1, parseInt(document.getElementById('isoTimerMins').value || '30', 10));
+        isoSecondsLeft = mins * 60;
+        const disp = document.getElementById('isoCountdownDisplay');
+        disp.style.color = '#6ee7b7';
+
+        isoWatchdogTimer = setInterval(() => {
+          isoSecondsLeft--;
+          if (isoSecondsLeft <= 0) {
+            clearInterval(isoWatchdogTimer);
+            disp.textContent = '00:00 OVERDUE — ISOLATION ALERT!';
+            disp.style.color = '#fca5a5';
+            logWarning('crit', 'CHECK-IN WATCHDOG EXPIRED', 'Mandatory detachment check-in overdue — initiate anti-isolation / ERP verification!');
+            showToast('ALERT: Check-In Watchdog Expired!');
+            return;
+          }
+          const m = String(Math.floor(isoSecondsLeft / 60)).padStart(2, '0');
+          const s = String(isoSecondsLeft % 60).padStart(2, '0');
+          disp.textContent = `${m}:${s} ACTIVE`;
+          if (isoSecondsLeft < 180) disp.style.color = '#fca5a5';
+        }, 1000);
+        showToast(`Check-in watchdog started (${mins} min)`);
+      });
+
+      let latestIsoPacket = '';
+      function evaluateIsolation() {
+        updateMapWidget('isoGridInput', 'isoMapFrame', 'isoMapLabel');
+        const grid = document.getElementById('isoGridInput').value.trim();
+        const dist = parseFloat(document.getElementById('isoDistInput').value || '10');
+        const priEgress = document.getElementById('isoPriEgress').value.trim();
+        const altEgress = document.getElementById('isoAltEgress').value.trim();
+        const erp = document.getElementById('isoErpGrid').value.trim();
+        const notes = document.getElementById('isoNotes').value.trim();
+        const signs = getSelectedChips('isoChips');
+
+        const isCritical = signs.length >= 2 || dist >= 18;
+        const badge = document.getElementById('isoRiskBadge');
+        const banner = document.getElementById('isoBanner');
+
+        if (isCritical) {
+          badge.className = 'tag tag-crimson';
+          badge.textContent = 'CRITICAL ENCIRCLEMENT RISK';
+          banner.className = 'warn-banner crit';
+          banner.textContent = `CRITICAL ISOLATION WARNING (${signs.length} INDICATORS • ${dist} KM DEPTH): Enemy closing flanks! Shift immediately toward ${altEgress} or consolidate at ${erp}.`;
+        } else {
+          badge.className = 'tag tag-amber';
+          badge.textContent = 'GUARDED — KEEP EGRESS OPEN';
+          banner.className = 'warn-banner';
+          banner.textContent = `ADVANCE WARNING (${dist} KM DEPTH): Keep flank S&R eyes-on ${priEgress} and ${altEgress}. Do not linger past check-in window.`;
+        }
+
+        latestIsoPacket = `ADVANCE WARNING [ISOLATION] // POS: ${grid} // DEPTH: ${dist}km // SIGNS: ${signs.join(', ') || 'Preventive Check'} // PRI EGRESS: ${priEgress} // ALT: ${altEgress} // ERP: ${erp}`;
+
+        render5dBosCards('isoOutput', {
+          actionPlan: `<strong>1. Maintain Flank Overwatch:</strong> Position 2-man S&R picket covering <strong>${priEgress}</strong> and <strong>${altEgress}</strong>.<br/><strong>2. Pre-Emptive Break-Out:</strong> If ${signs.length ? signs.join(' + ') : 'flank infiltration'} escalates, displace via dead-ground <strong>${altEgress}</strong> before enemy seals the pocket.<br/><strong>3. Link-Up Anchor:</strong> Confirm <strong>${erp}</strong> coordinates and recognition signal across all squad leaders. <em>Context: ${notes || 'Standard depth posture.'}</em>`,
+          rev5d: {
+            detect: 'Enemy spotters and drones tracking our ingress trail to map our rear boundary and depth.',
+            deter: 'Enemy feinting on our front to pin us in place while blocking forces slip behind us.',
+            deny: 'Enemy occupying high-ground saddles, bridges, and trail junctions to deny exfiltration and QRT relief.',
+            deliver: 'Enemy massing mortar/RPG fires once our egress lanes are sealed.',
+            destroy: 'Enemy attempting gradual compression and attrition of an isolated, unsupported detachment.'
+          },
+          fr5d: {
+            detect: 'Maintain 360° flank scouts and passive RF/thermal watch on rear saddles and parallel ridges.',
+            deter: 'Avoid fixed patterns; displace hides every 12–18 hours so enemy cannot fix our perimeter.',
+            deny: 'Refuse predictable valley roads; move along masked dead-ground spurs and nocturnal shadow lines.',
+            deliver: 'Pre-plan hasty ambush/delay fires on enemy cut-off groups attempting to block ' + altEgress + '.',
+            destroy: 'Punch through weakest enemy blocking element at night with concentrated fire and smoke to reach ' + erp + '.'
+          },
+          bos: [
+            { head: 'ENEMY MANEUVER & MOBILITY', txt: `Infiltrating flanking ridges (${dist}km from friendly lines) to sever ${priEgress}.` },
+            { head: 'FRIENDLY MANEUVER & EGRESS', txt: `Dual-axis exfiltration locked (${priEgress} / ${altEgress}) with fallback to ${erp}.` },
+            { head: 'ENEMY vs. FRIENDLY INTEL / ISR', txt: 'Enemy hunting our rear trail; counter with continuous rear-guard S&R overwatch.' },
+            { head: 'COMMAND & CONTROL / CSS', txt: 'Enforce strict check-in timer; carry 48h emergency rations/ammo on person in case rucks are cached.' }
+          ]
+        });
+
+        logWarning(isCritical ? 'crit' : 'ok', `ISOLATION ESTIMATE (${grid})`, latestIsoPacket);
+        showToast('Isolation 5D & BOS advance warning updated');
+      }
+
+      document.getElementById('runIsoBtn').addEventListener('click', evaluateIsolation);
+      document.getElementById('smsIsoBtn').addEventListener('click', () => {
+        if (!latestIsoPacket) evaluateIsolation();
+        sendWarningSms(latestIsoPacket);
+      });
+      evaluateIsolation();
+
+      // ====================================================================
+      // TAB 2 LOGIC: 2. SIGNATURE COMPROMISE
+      // ====================================================================
+      let latestSigPacket = '';
+      function evaluateSignature() {
+        const grid = document.getElementById('sigGridInput').value.trim();
+        const sensor = document.getElementById('sigSensorSelect').value;
+        const notes = document.getElementById('sigNotes').value.trim();
+        const leaks = getSelectedChips('sigLeakChips');
+        const hygiene = getSelectedChips('sigHygieneChips');
+
+        const compromised = leaks.length >= 2 || (leaks.length >= 1 && hygiene.length < 3);
+        const badge = document.getElementById('sigRiskBadge');
+        const banner = document.getElementById('sigBanner');
+
+        if (compromised) {
+          badge.className = 'tag tag-crimson';
+          badge.textContent = 'HIGH COMPROMISE — SHIFT HIDE';
+          banner.className = 'warn-banner crit';
+          banner.textContent = `SIGNATURE COMPROMISE ALERT (${leaks.length} ACTIVE LEAKS vs. ${sensor.toUpperCase()}): Execute immediate silent hide-shift 500m+ via covered dead ground!`;
+        } else {
+          badge.className = 'tag tag-emerald';
+          badge.textContent = 'LOW SIGNATURE — EMCON HELD';
+          banner.className = 'warn-banner ok';
+          banner.textContent = `SIGNATURE DISCIPLINE VERIFIED (${hygiene.length}/4 CONTROLS ACTIVE): Maintain zero RF/thermal/light emissions against ${sensor}.`;
+        }
+
+        latestSigPacket = `ADVANCE WARNING [SIGNATURE/EMCON] // LOC: ${grid} // SENSOR: ${sensor} // LEAKS: ${leaks.join(', ') || 'None'} // HYGIENE: ${hygiene.length}/4`;
+
+        render5dBosCards('sigOutput', {
+          actionPlan: `<strong>1. Immediate Signature Cut:</strong> Extinguish all heat/light sources; switch all devices to Airplane Mode / burst-only.<br/><strong>2. Hide-Shift Trigger:</strong> ${compromised ? '<strong>MANDATORY RELOCATION:</strong> Active leaks (' + leaks.join(', ') + ') expose hide to ' + sensor + '. Sanitize site and move silently to alternate hide.' : 'Maintain current concealed hide under overhead canopy/thermal tarp.'}<br/><strong>3. Counter-UAS Freeze:</strong> When drone audio/visual is detected, freeze under overhead cover—never look up or run in open. <em>Notes: ${notes || 'None'}</em>`,
+          rev5d: {
+            detect: `Enemy ${sensor} scanning for cellular handshakes, body/stove thermal contrast, lens glare, and disturbed foliage.`,
+            deter: 'Enemy flying visible low drones to provoke panicked movement or force our team to break radio silence.',
+            deny: 'Enemy mapping our hideout approaches to cut off water points and observation lanes.',
+            deliver: 'Enemy cueing indirect mortar/artillery or precision sniper fire onto geolocated RF/thermal hotspots.',
+            destroy: 'Enemy encircling a compromised hideout at dawn/dusk with QRF strike teams.'
+          },
+          fr5d: {
+            detect: 'Post silent visual/acoustic air-sentry for enemy UAVs and passive RF scanner for nearby enemy handsets.',
+            deter: 'Leave zero physical spoor (footprints, wrappers, urine/latrine signs) so enemy trackers find nothing.',
+            deny: 'Enforce strict EMCON (Airplane mode, muted tones, red-dimmed screen, overhead thermal blanketing).',
+            deliver: 'Use directional/short-burst transmissions only from a remote relay point away from the main hide.',
+            destroy: 'If compromised and pursued, lay a hasty rear-guard ambush along our sanitized entry track before breaking contact.'
+          },
+          bos: [
+            { head: 'ENEMY ISR & EW CAPABILITY', txt: `Active threat from ${sensor} exploiting ${leaks.length ? leaks.join(', ') : 'any unshielded emission'}.` },
+            { head: 'FRIENDLY PROTECTION & OPSEC', txt: `${hygiene.length}/4 signature controls active; overhead concealment and track brushing enforced.` },
+            { head: 'COMMAND & CONTROL (EMCON)', txt: 'Shift from continuous voice/data to scheduled 10-second burst windows at offset coordinates.' },
+            { head: 'MANEUVER (HIDE DISCIPLINE)', txt: 'Limit movement to 2-man security rotation; conduct all administrative tasks under blackout canopy.' }
+          ]
+        });
+
+        logWarning(compromised ? 'crit' : 'ok', `SIGNATURE CHECK (${grid})`, latestSigPacket);
+        showToast('Signature Compromise 5D & BOS warning updated');
+      }
+
+      document.getElementById('runSigBtn').addEventListener('click', evaluateSignature);
+      document.getElementById('smsSigBtn').addEventListener('click', () => {
+        if (!latestSigPacket) evaluateSignature();
+        sendWarningSms(latestSigPacket);
+      });
+      evaluateSignature();
+
+      // ====================================================================
+      // TAB 3 LOGIC: 3. COUNTER-MOBILITY TRAPS
+      // ====================================================================
+      let latestTrapPacket = '';
+      function evaluateTraps() {
+        updateMapWidget('trapGridInput', 'trapMapFrame', 'trapMapLabel');
+        const grid = document.getElementById('trapGridInput').value.trim();
+        const choke = document.getElementById('trapChokeType').value;
+        const notes = document.getElementById('trapNotes').value.trim();
+        const signs = getSelectedChips('trapChips');
+
+        const highTrap = signs.length >= 1;
+        const badge = document.getElementById('trapRiskBadge');
+        const banner = document.getElementById('trapBanner');
+
+        if (highTrap) {
+          badge.className = 'tag tag-crimson';
+          badge.textContent = 'PROBABLE IED / AMBUSH CHOKE';
+          banner.className = 'warn-banner crit';
+          banner.textContent = `COUNTER-MOBILITY TRAP ALERT (${signs.length} INDICATORS AT ${choke.toUpperCase()}): HALT 150M SHORT • DO NOT ENTER CHOKE • BYPASS VIA HIGH GROUND!`;
+        } else {
+          badge.className = 'tag tag-amber';
+          badge.textContent = 'UNVERIFIED CHOKE — CAUTION';
+          banner.className = 'warn-banner';
+          banner.textContent = `CHOKE CAUTION (${choke}): Clear flanking high ground first before crossing canalized terrain.`;
+        }
+
+        latestTrapPacket = `ADVANCE WARNING [COUNTER-MOBILITY TRAP] // GRID: ${grid} // CHOKE: ${choke} // SIGNS: ${signs.join(', ') || 'Canalized Funnel'} // ACTION: HALT & BYPASS`;
+
+        render5dBosCards('trapOutput', {
+          actionPlan: `<strong>1. Immediate 5m/25m &amp; 150m Standoff Halt:</strong> Freeze lead scout 150m short of <strong>${choke}</strong>; disperse into hard cover.<br/><strong>2. High-Ground Clearance First:</strong> Task S&amp;R flank pair to clear overlooking shoulders before inspecting the choke.<br/><strong>3. Mandatory Bypass:</strong> Do not touch suspected wires/markers (${signs.join(', ') || 'none noted'}). Bypass via forested/rocky flank. <em>Scout Notes: ${notes || 'None'}</em>`,
+          rev5d: {
+            detect: 'Enemy trigger-man concealed on flanking high ground watching aiming markers at the choke point.',
+            deter: 'Enemy placing visible obstacles (felled trees/boulders) to force friendly elements into a mined bypass.',
+            deny: `Enemy mining/booby-trapping ${choke} to deny vehicle/foot mobility and split our formation.`,
+            deliver: 'Enemy detonating command-wire/RF IEDs followed immediately by interlocking LMG/RPG crossfire.',
+            destroy: 'Enemy attempting to wipe out a bunched-up patrol trapped inside a narrow defile or culvert.'
+          },
+          fr5d: {
+            detect: 'Scan ahead with binoculars/thermal for disturbed soil, stacked-stone aiming marks, and command wires.',
+            deter: 'Never walk on established tracks, culvert tops, or narrow saddles; vary spacing (10–15m between scouts).',
+            deny: 'Deny enemy trigger-man a target by bypassing ' + choke + ' completely via covered lateral ridge folds.',
+            deliver: 'If trigger-man/ambush hide is spotted on overlooking high ground, engage first with precision sniper/LMG fire.',
+            destroy: 'Neutralize enemy overwatch element from flank cover before marking/reporting the IED hazard to following units.'
+          },
+          bos: [
+            { head: 'ENEMY COUNTER-MOBILITY', txt: `Exploiting ${choke} with suspected ${signs.join(', ') || 'hasty mines/IEDs'} to canalize movement.` },
+            { head: 'FRIENDLY MOBILITY & BYPASS', txt: 'Halt short, secure flanking high ground, and execute wide lateral bypass around the funnel.' },
+            { head: 'ENEMY vs. FRIENDLY FIREPOWER', txt: 'Enemy weapons pre-sighted on the obstacle; friendly support weapons must suppress overwatch crests.' },
+            { head: 'ENGINEER / EOD & ISR', txt: 'Log exact grid (' + grid + '), photograph from standoff if safe, and warn all following elements.' }
+          ]
+        });
+
+        logWarning(highTrap ? 'crit' : 'ok', `TRAP WARNING (${grid})`, latestTrapPacket);
+        showToast('Counter-Mobility Trap 5D & BOS warning updated');
+      }
+
+      document.getElementById('runTrapBtn').addEventListener('click', evaluateTraps);
+      document.getElementById('smsTrapBtn').addEventListener('click', () => {
+        if (!latestTrapPacket) evaluateTraps();
+        sendWarningSms(latestTrapPacket);
+      });
+      evaluateTraps();
+
+      // ====================================================================
+      // TAB 4 LOGIC: 4. SUDDEN CONTACT / AMBUSH
+      // ====================================================================
+      let latestAmbushPacket = '';
+      function evaluateAmbush() {
+        const grid = document.getElementById('ambushGridInput').value.trim();
+        const type = document.getElementById('ambushTypeSelect').value;
+        const notes = document.getElementById('ambushNotes').value.trim();
+        const threats = getSelectedChips('ambushChips');
+
+        const isNear = type.includes('Near Ambush');
+        const badge = document.getElementById('ambushRiskBadge');
+        const banner = document.getElementById('ambushBanner');
+
+        badge.className = 'tag tag-crimson';
+        badge.textContent = isNear ? 'NEAR AMBUSH — ASSAULT THROUGH' : 'FAR AMBUSH — SUPPRESS & FLANK';
+        banner.className = 'warn-banner crit';
+        banner.textContent = isNear
+          ? `NEAR AMBUSH (<50M) IAD: DO NOT DROP IN KILL ZONE! RETURN MAXIMUM FIRE • THROW SMOKE/GRENADES • ASSAULT STRAIGHT THROUGH AMBUSH LINE!`
+          : `FAR AMBUSH (>50M) IAD: TAKE HARD COVER • RETURN SUPPRESSIVE FIRE • UNPINNED ELEMENT FLANK OR BREAK CONTACT TO ERP!`;
+
+        latestAmbushPacket = `!!! CONTACT FLASH !!! TYPE: ${type} // LOC: ${grid} // THREATS: ${threats.join(', ') || 'Small Arms/LMG'} // QRT & FIRE SUPPORT REQ`;
+
+        render5dBosCards('ambushOutput', {
+          actionPlan: `<strong>1. First 3 Seconds (IAD):</strong> ${isNear ? 'Pinned element in kill zone immediately returns aggressive fire, deploys frag/smoke, and charges through the ambush line to break the kill zone.' : 'Contact element drops into hard cover and lays heavy suppressive fire on threat bearing.'}<br/><strong>2. Maneuver Element Action:</strong> Unpinned flank/rear section maneuvers via dead ground to strike enemy flank or cover staggered smoke break-contact.<br/><strong>3. QRT &amp; Fire Cue:</strong> Dispatch Contact Flash SMS with threat bearing (${grid}). <em>Ground Notes: ${notes || 'None'}</em>`,
+          rev5d: {
+            detect: 'Enemy sprung contact once lead scouts entered the center of their pre-registered kill zone.',
+            deter: 'Enemy using heavy LMG/RPG volume (' + (threats.join(', ') || 'automatic fire') + ') to shock and freeze friendly movement.',
+            deny: 'Enemy positioning a cut-off group along our rear trail to prevent withdrawal or reinforcement.',
+            deliver: 'Enemy concentrating all fires into the kill zone within the first 15–30 seconds.',
+            destroy: 'Enemy attempting rapid local overwhelm before QRT or indirect fire can intervene.'
+          },
+          fr5d: {
+            detect: 'Identify enemy muzzle flashes, RPG backblast, and flank cut-off positions immediately.',
+            deter: 'Break enemy fire superiority immediately through aggressive volume of fire and smoke screening.',
+            deny: 'Deny enemy kill-zone control by violently assaulting out (Near) or bounding laterally out of beaten zone (Far).',
+            deliver: 'Concentrate LMG/grenade/mortar fire onto enemy key weapon emplacements on the high ground.',
+            destroy: 'Roll up the ambush flank with unpinned maneuver element or break contact cleanly to ERP and call QRT strike.'
+          },
+          bos: [
+            { head: 'ENEMY vs. FRIENDLY MANEUVER', txt: isNear ? 'Near (<50m): Assault through kill zone immediately; never stay pinned.' : 'Far (>50m): Fix with base-of-fire; flank or peel back under smoke.' },
+            { head: 'FIRE SUPPORT', txt: `Counter ${threats.join(', ') || 'enemy direct fires'} with immediate LMG suppression and 40mm/mortar smoke & HE.` },
+            { head: 'COMMAND & CONTROL', txt: 'Squad leaders shout threat bearing & distance; transmit 1-line Contact Flash to Base/Forward C2.' },
+            { head: 'PROTECTION & CASEVAC', txt: 'Move casualties out of beaten zone only after fire superiority or smoke screen is established.' }
+          ]
+        });
+
+        logWarning('crit', `CONTACT / AMBUSH (${grid})`, latestAmbushPacket);
+        showToast('Contact / Ambush IAD & 5D / BOS generated');
+      }
+
+      document.getElementById('runAmbushBtn').addEventListener('click', evaluateAmbush);
+      document.getElementById('smsAmbushBtn').addEventListener('click', () => {
+        if (!latestAmbushPacket) evaluateAmbush();
+        sendWarningSms(latestAmbushPacket);
+      });
+      evaluateAmbush();
+
+      // ====================================================================
+      // TAB 5 LOGIC: 5. DELAYED EXTRACTION / CASEVAC
+      // ====================================================================
+      let latestCasPacket = '';
+      function evaluateCasevac() {
+        updateMapWidget('casGridInput', 'casMapFrame', 'casMapLabel');
+        const grid = document.getElementById('casGridInput').value.trim();
+        const delayHrs = parseFloat(document.getElementById('casDelayHours').value || '8');
+        const t1 = parseInt(document.getElementById('casT1Count').value || '0', 10);
+        const t2 = parseInt(document.getElementById('casT2Count').value || '0', 10);
+        const waterHrs = parseFloat(document.getElementById('casWaterHrs').value || '10');
+        const ammoPct = parseInt(document.getElementById('casAmmoPct').value || '55', 10);
+        const hlzThreat = document.getElementById('casHlzThreat').value;
+        const notes = document.getElementById('casNotes').value.trim();
+
+        const waterShortfall = waterHrs < delayHrs;
+        const isHotHlz = hlzThreat.startsWith('HOT');
+        const criticalCas = t1 > 0 || waterShortfall || isHotHlz;
+
+        const badge = document.getElementById('casRiskBadge');
+        const banner = document.getElementById('casBanner');
+
+        if (criticalCas) {
+          badge.className = 'tag tag-crimson';
+          badge.textContent = 'CRITICAL CASEVAC / RUNWAY';
+          banner.className = 'warn-banner crit';
+          banner.textContent = `CASEVAC & RUNWAY ALERT: ${t1} T1 Urgent • Delay ${delayHrs}h vs. Water ${waterHrs}h (${waterShortfall ? 'DEFICIT!' : 'OK'}) • HLZ: ${hlzThreat}`;
+        } else {
+          badge.className = 'tag tag-emerald';
+          badge.textContent = 'STABLE RUNWAY • HLZ READY';
+          banner.className = 'warn-banner ok';
+          banner.textContent = `SUSTAINMENT POSITIVE: Water (${waterHrs}h) covers ${delayHrs}h delay; Ammo ${ammoPct}%. Maintain concealed hide until HLZ window.`;
+        }
+
+        latestCasPacket = `9-LINE CASEVAC // L1-GRID: ${grid} // L3-PAX: ${t1}x T1 URGENT, ${t2}x T2 PRIORITY // L6-SEC: ${hlzThreat} // DELAY: ${delayHrs}H // WATER: ${waterHrs}H // AMMO: ${ammoPct}%`;
+
+        render5dBosCards('casOutput', {
+          actionPlan: `<strong>1. Prolonged Field Care (PFC):</strong> Re-check tourniquets/airway/hypothermia wrap every 30 mins for ${t1} T1 &amp; ${t2} T2 casualties.<br/><strong>2. Sustainment Rationing:</strong> Water runway is <strong>${waterHrs}h</strong> against <strong>${delayHrs}h</strong> extraction delay (${waterShortfall ? '<span style="color:#fca5a5;">CRITICAL DEFICIT — Task S&R water procurement / rain/stream filter immediately</span>' : 'Positive buffer'}).<br/><strong>3. HLZ Posture:</strong> ${isHotHlz ? '<strong>DO NOT BRING AIRCRAFT INTO HOT HLZ:</strong> Shift casualties to alternate Cold HLZ or suppress enemy within 1km first.' : 'Establish 360° perimeter 100m outside HLZ; mark wind/touchdown only on final inbound call.'} <em>Notes: ${notes || 'None'}</em>`,
+          rev5d: {
+            detect: 'Enemy monitoring open clearings/HLZs and tracking blood/drag trails or medevac radio chatter.',
+            deter: 'Enemy positioning ADA/RPG teams overlooking likely helicopter landing zones to deter extraction.',
+            deny: 'Enemy cordoning water sources and valleys to exhaust a delayed detachment.',
+            deliver: 'Enemy ambushing stationary hideouts or firing on recovery aircraft during final approach.',
+            destroy: 'Enemy attempting to overrun a casualty-encumbered element before extraction arrives.'
+          },
+          fr5d: {
+            detect: 'Deploy 2-man S&R pickets 300m out on all HLZ avenues of approach 30 mins prior to pickup.',
+            deter: 'Keep HLZ completely sterile and unoccupied until aircraft is 2 minutes out.',
+            deny: 'Deny enemy targeting by using nocturnal/low-visibility windows, IR strobe only on authentication, and Cold HLZ selection.',
+            deliver: 'Pre-plan suppressive fires on high ground if extraction must occur under contested conditions.',
+            destroy: 'Eliminate any enemy spotter/patrol probing the HLZ perimeter before clearing aircraft inbound.'
+          },
+          bos: [
+            { head: 'COMBAT SERVICE SUPPORT (CASEVAC)', txt: `${t1} T1 Urgent / ${t2} T2 Priority; Water ${waterHrs}h vs. ${delayHrs}h delay; Ammo ${ammoPct}%.` },
+            { head: 'PROTECTION & HIDE SECURITY', txt: 'Move casualties from contact site to concealed, quiet cold-site hideout; rotate sentry shifts.' },
+            { head: 'MANEUVER (HLZ LINK-UP)', txt: 'Pre-stage litter teams at edge of HLZ; load casualties in <45 seconds upon touchdown.' },
+            { head: 'COMMAND & CONTROL', txt: 'Authenticate recovery aircraft/QRT via daily Challenge/Password before popping smoke or IR.' }
+          ]
+        });
+
+        logWarning(criticalCas ? 'crit' : 'ok', `CASEVAC & ENDURANCE (${grid})`, latestCasPacket);
+        showToast('CASEVAC & Endurance 5D / BOS updated');
+      }
+
+      document.getElementById('runCasBtn').addEventListener('click', evaluateCasevac);
+      document.getElementById('smsCasBtn').addEventListener('click', () => {
+        if (!latestCasPacket) evaluateCasevac();
+        sendWarningSms(latestCasPacket);
+      });
+      evaluateCasevac();
+
+      // ====================================================================
+      // TAB 6 LOGIC: 6. COMMAND / COMMS BREAKDOWN
+      // ====================================================================
+      let latestCommsPacket = '';
+      function evaluateComms() {
+        const mode = document.getElementById('commsModeSelect').value;
+        const c2Tier = document.getElementById('commsC2Tier').value;
+        const p = document.getElementById('pacerP').value.trim();
+        const a = document.getElementById('pacerA').value.trim();
+        const c = document.getElementById('pacerC').value.trim();
+        const e = document.getElementById('pacerE').value.trim();
+        const auth = document.getElementById('commsAuthSign').value.trim();
+        const mins = parseInt(document.getElementById('commsSilenceMins').value || '45', 10);
+        const notes = document.getElementById('commsNotes').value.trim();
+
+        const isSevere = mins >= 30 || mode.includes('Total') || mode.includes('Spoofing') || mode.includes('Lost');
+        const badge = document.getElementById('commsRiskBadge');
+        const banner = document.getElementById('commsBanner');
+
+        if (isSevere) {
+          badge.className = 'tag tag-crimson';
+          badge.textContent = 'DECENTRALIZED C2 ACTIVE';
+          banner.className = 'warn-banner crit';
+          banner.textContent = `COMMS / C2 BREAKDOWN (${mins} MIN SILENCE • ${mode.toUpperCase()}): STEP TO PACER [${a} → ${c} → ${e}] & EXECUTE COMMANDER'S INTENT!`;
+        } else {
+          badge.className = 'tag tag-amber';
+          badge.textContent = 'PACER STANDBY';
+          banner.className = 'warn-banner';
+          banner.textContent = `C2 LINK GUARDED (${mins} MIN): Keep PACER stepped and authenticate all orders with [${auth}].`;
+        }
+
+        latestCommsPacket = `C2 & PACER CONTINUITY // MODE: ${mode} // ACTIVE NODE: ${c2Tier} // SILENCE: ${mins}m // P: ${p} | A: ${a} | C: ${c} | E: ${e} // AUTH: ${auth}`;
+
+        render5dBosCards('commsOutput', {
+          actionPlan: `<strong>1. Step PACER Immediately:</strong> Primary (<em>${p}</em>) degraded → Shift to Alternate (<strong>${a}</strong>), then Contingency (<strong>${c}</strong>), and Emergency link-up (<strong>${e}</strong>).<br/><strong>2. Anti-Spoofing Gate:</strong> Reject any unauthenticated voice/SMS order—demand <strong>${auth}</strong> before moving.<br/><strong>3. Three-Tier C2 Continuity:</strong> Surviving <strong>${c2Tier}</strong> assumes local tactical control and executes Commander's Intent: <em>"${notes || 'Hold concealed overwatch, avoid unverified chokes, consolidate at ERP.'}"</em>`,
+          rev5d: {
+            detect: 'Enemy EW direction-finding scanning for repeated desperate radio/SMS call attempts during jamming.',
+            deter: 'Enemy jamming primary frequencies to induce paralysis, hesitation, and command breakdown.',
+            deny: 'Enemy targeting C2 antennas/nodes or cutting terrain relays to isolate forward scouts from QRT.',
+            deliver: 'Enemy broadcasting spoofed/false withdrawal or ambush-lure messages on compromised nets.',
+            destroy: 'Enemy attacking disjointed sub-units while command coordination is degraded.'
+          },
+          fr5d: {
+            detect: 'Monitor jamming floor and verify net integrity; treat unauthenticated orders as hostile spoofing.',
+            deter: 'Never repeatedly key the mic into heavy jamming—step immediately to Alternate/Contingency PACER.',
+            deny: 'Deny enemy EW triangulation by using short pre-formatted burst codes from offset relay positions.',
+            deliver: 'Synchronize actions by pre-agreed clock phases (H-Hour / top-of-hour windows) rather than continuous chatter.',
+            destroy: 'Empower on-scene junior leaders (Deep Forward / Forward C2 Nodes) to strike targets of opportunity under Commander\'s Intent.'
+          },
+          bos: [
+            { head: 'COMMAND & CONTROL (3-TIER C2)', txt: `Active control vested in ${c2Tier}; Mission-Type Orders govern action during ${mins}m blackout.` },
+            { head: 'ENEMY EW vs. FRIENDLY PACER', txt: `Bypassing ${mode} via P: ${p} → A: ${a} → C: ${c} → E: ${e}.` },
+            { head: 'INTELLIGENCE & COUNTER-DECEPTION', txt: `Strict Challenge/Password (${auth}) blocks enemy spoofing and duress manipulation.` },
+            { head: 'MANEUVER & LINK-UP', txt: `If total blackout persists past window, execute silent movement to ${e}.` }
+          ]
+        });
+
+        logWarning(isSevere ? 'crit' : 'ok', `C2 / COMMS BREAKDOWN (${mins}m)`, latestCommsPacket);
+        showToast('Command / Comms Breakdown 5D & BOS updated');
+      }
+
+      document.getElementById('runCommsBtn').addEventListener('click', evaluateComms);
+      document.getElementById('copyCommsBtn').addEventListener('click', () => {
+        if (!latestCommsPacket) evaluateComms();
+        copyTextSafe(latestCommsPacket);
+        showToast('PACER & C2 Continuity packet copied to clipboard');
+      });
+      evaluateComms();
+
+      // ====================================================================
+      // COVER SCREEN & 4-DIGIT PIN LOCK
+      // ====================================================================
+      document.getElementById('openCoverBtn').addEventListener('click', () => {
+        document.getElementById('coverLayer').classList.add('active');
+      });
+      document.getElementById('closeCoverBtn').addEventListener('click', () => {
+        document.getElementById('coverLayer').classList.remove('active');
+      });
+
+      const pinModal = document.getElementById('pinModal');
+      const dots = document.querySelectorAll('#pinDotsRow .p-dot');
+      const helper = document.getElementById('pinHelperText');
+      let pinInput = '';
+      let creatingNew = false;
+
+      function currentPin() { return Storage.get('efaw_pin_code', '1234'); }
+      function syncDots() { dots.forEach((d, i) => d.classList.toggle('on', i < pinInput.length)); }
+
+      document.getElementById('openPinBtn').addEventListener('click', () => {
+        pinInput = '';
+        creatingNew = false;
+        helper.textContent = `Enter 4-Digit PIN (${currentPin() === '1234' ? 'Default: 1234' : 'Custom PIN'})`;
+        syncDots();
+        pinModal.classList.add('active');
+      });
+
+      document.getElementById('pinKeypadGrid').addEventListener('click', e => {
+        const btn = e.target.closest('.num-key');
+        if (!btn) return;
+        const val = btn.dataset.digit;
+        if (val === 'clr') { pinInput = ''; syncDots(); return; }
+        if (val === 'new') {
+          creatingNew = !creatingNew;
+          pinInput = '';
+          syncDots();
+          helper.textContent = creatingNew ? 'Enter NEW 4-Digit PIN' : 'Enter 4-Digit PIN';
+          return;
+        }
+        if (pinInput.length < 4) {
+          pinInput += val;
+          syncDots();
+        }
+        if (pinInput.length === 4) {
+          setTimeout(() => {
+            if (creatingNew) {
+              Storage.set('efaw_pin_code', pinInput);
+              creatingNew = false;
+              pinInput = '';
+              syncDots();
+              helper.textContent = 'New PIN Saved. Enter PIN to unlock.';
+              showToast('Custom 4-digit PIN saved');
+            } else if (pinInput === currentPin()) {
+              pinInput = '';
+              syncDots();
+              pinModal.classList.remove('active');
+              showToast('Console unlocked');
+            } else {
+              pinInput = '';
+              syncDots();
+              helper.textContent = 'Incorrect PIN — Try again (Default: 1234)';
+            }
+          }, 120);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
